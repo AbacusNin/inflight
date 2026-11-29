@@ -68,6 +68,12 @@ resource "aws_instance" "app" {
   subnet_id              = aws_subnet.app.id
   vpc_security_group_ids = [aws_security_group.app.id]
   tags                   = { Name = "i-app" }
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+  }
 }
 
 resource "aws_instance" "db" {
