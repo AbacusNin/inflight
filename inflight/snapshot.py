@@ -4,6 +4,8 @@ from inflight.model import EnvironmentModel, Resource, SGRule, UsageRecord
 
 
 def load_from_file(path: str) -> EnvironmentModel:
+    if ".." in path:
+        raise Exception("Invalid file path")
     with open(path, encoding="utf-8") as fh:
         raw = json.load(fh)
     resources = {r["id"]: Resource(**r) for r in raw["resources"]}
