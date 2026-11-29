@@ -17,11 +17,18 @@ def ip_to_instance(before_dir: str) -> dict:
     Batfish's IP-addressed destinations can be compared with Inflight's
     instance-id paths."""
     reservations, enis = [], []
+    base_real = os.path.realpath(before_dir)
     for path in glob.glob(os.path.join(before_dir, "**", "Reservations.json"), recursive=True):
-        with open(path, encoding="utf-8") as fh:
+        target_real = os.path.realpath(path)
+        if os.path.commonpath([base_real, target_real]) != base_real:
+            raise Exception("Invalid file path")
+        with open(target_real, encoding="utf-8") as fh:
             reservations.extend(json.load(fh).get("Reservations", []))
     for path in glob.glob(os.path.join(before_dir, "**", "NetworkInterfaces.json"), recursive=True):
-        with open(path, encoding="utf-8") as fh:
+        target_real = os.path.realpath(path)
+        if os.path.commonpath([base_real, target_real]) != base_real:
+            raise Exception("Invalid file path")
+        with open(target_real, encoding="utf-8") as fh:
             enis.extend(json.load(fh).get("NetworkInterfaces", []))
     return build_ip_to_resource(reservations, enis)
 

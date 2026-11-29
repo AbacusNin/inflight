@@ -10,6 +10,8 @@ def _digest(entry: dict, prev: str) -> str:
 
 class Ledger:
     def __init__(self, path: str):
+        if ".." in path:
+            raise Exception("Invalid file path")
         self.path = path
 
     def _last_hash(self) -> str:
